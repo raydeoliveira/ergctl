@@ -162,6 +162,8 @@ Every mutating control path enforces: capability validation -> `lstat`-verified 
 
 ## License & Support
 
-- Commercial binary distribution is licensed under [LICENSE](LICENSE) (Generous Free Core + `$29` one-time Perpetual Pro license via [Polar.sh](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT), up to 3 personal Macs, 14-day offline cache grace, zero telemetry).
+- Commercial binary distribution is licensed under [LICENSE](COMMERCIAL_LICENSE.md) (Generous Free Core + `$29` one-time Perpetual Pro license via [Polar.sh](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT), up to 3 personal Macs, 14-day offline cache grace, zero telemetry).
 - Hardware compatibility reports: [Open a Hardware Report](https://github.com/raydeoliveira/ergctl/issues/new?template=hardware-report.md).
 - Security policy: [SECURITY.md](SECURITY.md) · Changelog: [CHANGELOG.md](CHANGELOG.md) · AI Agent Guide: [SKILL.md](SKILL.md) · MCP Manifest: [server.json](server.json).
+
+Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
