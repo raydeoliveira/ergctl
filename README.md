@@ -4,7 +4,7 @@
 
 Zero-dependency macOS CLI, **free** interactive terminal dashboard (`tui`), **free** manual live control, structured workout engine, ANT+ `.fit` exporter, and live `--json` / MCP AI-coaching controller for **Bluetooth SIG FTMS v1.0 (`0x1826`)** and **Concept2 PM5 (`CE06xxxx` BLE GATT + `VID 0x17A4` USB HID CSAFE)** fitness ergometers.
 
-Replaces **$20–$44/mo** closed trainer and indoor rowing subscriptions with one native **~1.9 MB** Apple Silicon binary — 100% open specs, zero proprietary SDKs, zero reverse-engineering risk, binary `.fit` export (CRC-16), and a live bidirectional AI-coaching loop.
+Replaces **$20–$44/mo** closed trainer and indoor rowing subscriptions with one native **~2.2 MB** Apple Silicon binary — 100% open specs, zero proprietary SDKs, zero reverse-engineering risk, binary `.fit` export (CRC-16), and a live bidirectional AI-coaching loop.
 
 ## Try Free in 10 Seconds (Zero Hardware Needed)
 
@@ -22,16 +22,16 @@ ergctl control --watts 200 --yes --json
 
 ## Measured Footprint
 
-Measured on Apple Silicon (`arm64-apple-macos14.0`, Swift 6.4.2):
+Measured for 0.3.0 on Apple Silicon (`arm64-apple-macos14.0`, Swift 6.4.2):
 
 | Metric | Measured Value |
 |---|---|
-| Stripped binary (`arm64`) | `1,988,432 bytes` (`1.90 MiB`) |
-| Compressed release tarball (`.tar.gz`) | `~753 KB` (`0.72 MiB`, binary + docs + MCP manifest) |
-| Claude Desktop bundle (`.mcpb`) | `~757 KB` (`0.72 MiB`, signed binary + MCP manifest + docs) |
+| Stripped binary (`arm64`, `strip -x` + ad-hoc signature) | `2,224,816 bytes` (`2.12 MiB`); OSS edition `2,208,528 bytes` |
+| Compressed release tarball (`.tar.gz`) | `~865 KB` (`0.82 MiB`, binary + LICENSE, README, SKILL, SECURITY, `server.json`; built out of tree with the `package_release.sh` staging) |
+| Claude Desktop bundle (`.mcpb`) | `868,916 bytes` (`~869 KB`; 0.2.0: `~757 KB`) |
 | External runtime dependencies | `0` (Swift stdlib, Foundation, CoreBluetooth, IOKit, Darwin) |
-| `--version` latency (10 subprocess runs) | `7.77 ms` median (`7.29–9.11 ms`) |
-| Automated verification | `57` XCTests + `208` Python E2E tests (both commercial & `ERGCTL_EDITION=oss`) |
+| `--version` latency (60 interleaved runs, load average ~14) | `8.95 ms` median (p25–p75 `8.40–10.02 ms`, min `7.59 ms`; 0.2.0 in the same run: `8.76 ms`) |
+| Automated verification | `129` XCTests + `218` Python e2e tests, each run in both editions (commercial and `ERGCTL_EDITION=oss`) |
 
 ## Generous Free Core vs. $29 Pro
 
@@ -42,10 +42,10 @@ Measured on Apple Silicon (`arm64-apple-macos14.0`, Swift 6.4.2):
 | Manual `control` — Live `--watts`, `--speed`, `--incline`, `--resistance`, `--pause`, `--resume`, `--stop`, `--reset` | **Free Core** |
 | `workout validate` — Schema & hardware capability check for `.json`, `.yaml`, `.erg`, `.mrc` | **Free Core** |
 | `export` — Export NDJSON logs to JSON, CSV, TCX, or binary ANT+ `.fit` (CRC-16) via CLI or MCP | **Free Core** |
-| Unidirectional `stream` (`--json`), `--dry-run` safety previews, `restore` rollback & dry-run MCP | **Free Core** |
+| Read-only `stream` (`--json`), `--dry-run` previews (including `stream --dry-run --bidirectional`), `restore`, dry-run MCP tools, and MCP `erg_stop` / `erg_pause` | **Free Core** |
 | Automated `workout run` engine (`.json`, `.yaml`, `.erg`, `.mrc` hands-free step control) | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) |
-| Bidirectional AI-coaching `stream --bidirectional` (live `stdin` target/cue commands + `ERGCTL_WATCHDOG_MS`) | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) |
-| Aero bike sim (`--grade`/`--wind-speed`/`--crr`/`--cw`), spin-down, wheel/HR targets & live Pro MCP writes | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) |
+| Bidirectional AI-coaching `stream --bidirectional` (live `stdin` target/cue commands; watchdog on by default at 30 s, `--watchdog-ms` / `ERGCTL_WATCHDOG_MS`) | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) |
+| Bike simulation (`control --grade` with `--wind-speed`/`--crr`/`--cw`), `--wheel-circ`, and live (`dry_run: false`) MCP target, resume, simulation, workout and coach-cue tools | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) |
 
 ## Open-Spec Compatible Hardware Matrix
 
@@ -60,7 +60,7 @@ Implemented strictly from published **Bluetooth SIG FTMS v1.0** (`0x1826`) and *
 **Explicit Non-Goals & Honest Verification Disclosure:**
 - **macOS Apple Silicon (`arm64`, macOS 14+) release binaries.** Zero proprietary vendor SDKs, kernel extensions, or DriverKit bridges. Concept2 PM5 flywheel ergs expose `electronic_resistance: false` and `programmable_target_display: true`.
 - **Headless macOS Bluetooth TCC note**: Unbundled terminal scans require macOS Bluetooth permission (`Privacy & Security > Bluetooth`) or `NSBluetoothAlwaysUsageDescription`; denied TCC exits deterministically (`exit 4`, `PERMISSION_DENIED`) instead of aborting (`--transport usb` and `--sim` do not require Bluetooth TCC).
-- **Verification disclosure**: All FTMS & PM5 wire codecs, BLE GATT routing (`0021`/`0022`/`0031`–`003D`/`0080`), USB HID CSAFE framing, ANT+ `.fit` binary CRC-16 encoding, `lstat`-guarded `0600` snapshots, loopback Polar licensing, real PTY `termios` raw-mode `tui` recovery, MCP `2024-11-05` stdio transport, `57` XCTests, and `208` E2E tests ran on Apple Silicon macOS. Physical third-party BLE trainers and physical Concept2 PM5 monitors have **not** yet been attached to the build host — test your hardware free with `probe`, `tui`, and `--dry-run` first!
+- **Verification disclosure**: The FTMS & PM5 wire codecs, BLE GATT routing (`0021`/`0022`/`0031`–`003D`/`0080`), USB HID CSAFE framing, FIT encoding (checked by an independent decoder, `Tests/qa/fitcheck.py`), `lstat`-guarded `0600` snapshots, Polar licensing against a stub server, PTY `termios` raw-mode `tui` recovery, the MCP `2024-11-05` stdio transport, `129` XCTests and `218` e2e tests (each edition) ran on Apple Silicon macOS against the simulator, fake transports and byte fixtures. **Nothing has been verified on a physical machine**: no third-party BLE trainer and no Concept2 PM5 has been attached to the build host, and the 0.3.0 BLE paths (supported-range reads, control-point acknowledgement wait, connect timeout, scan on connect) have only run against fakes. Try your hardware with `probe`, `tui` (it sends nothing until you press `+`, `-`, Space, `p` or `r`) and `--dry-run` first.
 
 ## Install & Uninstall
 
@@ -73,14 +73,14 @@ ergctl --version
 
 ### Release Tarball & SHA-256 Verification
 ```bash
-tar -xzf ergctl-0.2.0-macos-arm64.tar.gz
+tar -xzf ergctl-0.3.0-macos-arm64.tar.gz
 shasum -a 256 -c SHA256SUMS.txt
-install -m 755 ergctl-0.2.0-macos-arm64/ergctl /usr/local/bin/ergctl
+install -m 755 ergctl-0.3.0-macos-arm64/ergctl /usr/local/bin/ergctl
 ergctl --version
 ```
 
 ### Claude Desktop (One-Click `.mcpb`) & MCP Clients (Claude Code / Codex / Cursor)
-Download `ergctl-0.2.0-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) and open it in Claude Desktop, or configure Homebrew `ergctl` in any MCP client:
+Download `ergctl-0.3.0-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) and open it in Claude Desktop, or configure Homebrew `ergctl` in any MCP client:
 
 ```json
 {
@@ -139,7 +139,7 @@ ergctl workout run examples/workout_rower.yaml --sim --device sim-pm5-ble-v2-row
 
 ### 3. Live Bidirectional AI-Coaching Loop & Safety Rollback
 ```bash
-# Pro live bidirectional AI coaching loop with 4s safety watchdog:
+# Pro live bidirectional AI coaching loop (the example sets a 3 s watchdog, ERGCTL_WATCHDOG_MS=3000):
 python3 examples/ai_coach_loop.py --bin "$(command -v ergctl)" --ticks 8 --watts 210
 
 # Stop hardware & roll back snapshots cleanly (Free Core):
@@ -148,17 +148,17 @@ ergctl restore --sim --yes --json
 
 ## Safety, Watchdog & Exit Codes
 
-Every mutating control path enforces: capability validation -> `lstat`-verified `0600` baseline snapshots -> `--dry-run` zero-write inspection -> `SafetyLimits` clamps (`--max-power`, `--max-speed`) -> `ERGCTL_WATCHDOG_MS` AI heartbeat auto-revert -> clean `SIGINT`/`SIGTERM` hardware stop (`exit 130`).
+Every load-changing control path does, in order: capability and range check (the machine's FTMS supported ranges, or conservative caps of 0-400 W, 0-12 km/h, 0-10 % incline and resistance 0-10 when it reports none) -> `--max-power` / `--max-speed` / `--max-incline` / `--max-resistance` reject any target above the limit -> `--dry-run` stops here and writes nothing -> `lstat`-verified `0600` baseline snapshot -> the command is sent. With `--bidirectional`, a watchdog (30 s by default) reverts to the measured baseline when the controller goes quiet. Sessions that sent a load command (`stream --bidirectional`, `workout run`, `tui`, MCP) end with Stop on every exit, including stdin EOF, a broken stdout and `SIGINT`/`SIGTERM`/`SIGHUP` (`exit 130`); a one-shot `control` leaves the target it set in place. `control` asks for confirmation on a TTY unless `--yes`, `--json` or `--dry-run` is given; Stop, pause and reset never ask.
 
 | Code | Meaning |
 |---|---|
 | `0` | Success (`"ok": true`) |
-| `1` | Runtime error, decode/encode error, or watchdog/interrupt rollback |
-| `2` | Invalid CLI syntax, out-of-range target, unsupported capability, or non-TTY `tui` |
-| `3` | No matching FTMS/PM5 hardware connected |
+| `1` | Runtime error, decode/encode error, a command the machine rejected (`COMMAND_REJECTED`), a closed or broken stdout, or a watchdog revert the machine refused |
+| `2` | Invalid CLI syntax (unknown or conflicting flags, extra arguments), out-of-range target, a target above a `--max-*` limit, or non-TTY `tui` |
+| `3` | No matching FTMS/PM5 hardware, a capability the machine does not support, or a link lost mid-session (Stop was attempted) |
 | `4` | macOS Bluetooth TCC / USB HID permission denied or symlink output path rejected |
 | `5` | Pro automation license required or invalid/expired (`ERGCTL_EDITION=oss` omits `5`) |
-| `130` | Interrupted by `SIGINT`/`SIGTERM` after clean hardware stop |
+| `130` | Interrupted by `SIGINT`/`SIGTERM`/`SIGHUP` after Stop was sent |
 
 ## License & Support
 

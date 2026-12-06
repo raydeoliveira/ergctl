@@ -3,7 +3,7 @@
   "name": "io.github.raydeoliveira/ergctl",
   "title": "Ergctl",
   "description": "Free macOS FTMS & Concept2 PM5 ergometer CLI, TUI, FIT exporter, AI-coaching stream & MCP server.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "websiteUrl": "https://github.com/raydeoliveira/ergctl",
   "repository": {
     "url": "https://github.com/raydeoliveira/ergctl",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/raydeoliveira/ergctl/releases/download/v0.2.0/ergctl-0.2.0-macos-arm64.mcpb",
-      "version": "0.2.0",
-      "fileSha256": "8bf5535905e433cd773b691bab6b25dfd85a6b2f8643673c31c4e830efa32c48",
+      "identifier": "https://github.com/raydeoliveira/ergctl/releases/download/v0.3.0/ergctl-0.3.0-macos-arm64.mcpb",
+      "version": "0.3.0",
+      "fileSha256": "b0784e4dc33e365cdbc621b9e6b3406fbdf7e7778ea3b8bd70dc9fb82925339c",
       "transport": {
         "type": "stdio"
       },

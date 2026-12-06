@@ -11,8 +11,8 @@ steps:
       kind: seconds
       value: 90
     target:
-      unit: stroke_rate_spm
-      value: 20
+      unit: watts
+      value: 110
     cue: Light catch, 20 spm steady rhythm.
   - id: row-500m-piece
     name: 500m Target Pace Piece
@@ -43,6 +43,6 @@ steps:
       kind: seconds
       value: 60
     target:
-      unit: stroke_rate_spm
-      value: 18
-    cue: Smooth recovery strokes.
+      unit: watts
+      value: 90
+    cue: Smooth recovery strokes at 18 spm.
