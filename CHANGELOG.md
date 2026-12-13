@@ -2,6 +2,13 @@
 
 All notable changes to `ergctl` are documented in this file.
 
+## [0.3.1] - 2026-12-13
+
+- Cross-OS Linux `x86_64` port (`--static-swift-stdlib`) supporting `--sim`, `tui --sim`, `workout validate`, `export` (JSON/CSV/TCX/FIT), `license`, and stdio `mcp` on Ubuntu 22.04+ and Debian 12+ (`libcurl4`) containers; macOS CoreBluetooth and IOKit USB HID remain isolated behind `#if os(macOS)`.
+- Portable C POSIX shim (`CErgCtlPOSIX`) and `JSONStrictParse`/`MCPDispatcher` Linux `Bool` handling.
+- Enriched all 16 MCP `tools/list` schemas with `annotations` (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) and clearer tool/parameter descriptions.
+- Stripped, ad-hoc signed macOS `arm64` commercial binary: `2,226,688` bytes (`2.12 MiB`, OSS edition `2,210,400` bytes); Linux `x86_64` static-stdlib binary: `61,210,360` bytes (`23,417,496` bytes `.tar.gz`).
+
 ## [0.3.0] - 2026-12-06
 
 Safety and correctness release that fixes the defects found by an adversarial QA pass on 0.2.0. Every check below ran against the built-in simulator, a recording fake transport, a stub license server and byte fixtures. **Nothing in this release was verified on a physical trainer, rower, treadmill or PM5**, and the new BLE code paths (range reads, control-point acknowledgement wait, connect timeout, scan-on-connect) have only been exercised through fakes.

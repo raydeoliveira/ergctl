@@ -1,32 +1,33 @@
 # Ergctl
 
-> **Product Hub:** [raymonddeoliveira.com/software#ergctl](https://www.raymonddeoliveira.com/software#ergctl) · **Buy Ergctl Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) · **Releases & Checksums:** [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/ergctl) · **Official MCP Registry:** [io.github.raydeoliveira/ergctl](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/ergctl) · **Free Core:** `brew install raydeoliveira/tap/ergctl`
+[![raydeoliveira/ergctl MCP server](https://glama.ai/mcp/servers/raydeoliveira/ergctl/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/ergctl)
 
-Zero-dependency macOS CLI, **free** interactive terminal dashboard (`tui`), **free** manual live control, structured workout engine, ANT+ `.fit` exporter, and live `--json` / MCP AI-coaching controller for **Bluetooth SIG FTMS v1.0 (`0x1826`)** and **Concept2 PM5 (`CE06xxxx` BLE GATT + `VID 0x17A4` USB HID CSAFE)** fitness ergometers.
+> **Product Hub:** [raymonddeoliveira.com/software#ergctl](https://www.raymonddeoliveira.com/software#ergctl) · **Buy Ergctl Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) · **Releases & Checksums:** [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/ergctl) · **Official MCP Registry:** [io.github.raydeoliveira/ergctl](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fergctl/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/ergctl`
 
-Replaces **$20–$44/mo** closed trainer and indoor rowing subscriptions with one native **~2.2 MB** Apple Silicon binary — 100% open specs, zero proprietary SDKs, zero reverse-engineering risk, binary `.fit` export (CRC-16), and a live bidirectional AI-coaching loop.
+Zero-dependency macOS + Linux (`x86_64` container/sim/MCP) CLI, **free** interactive terminal dashboard (`tui`), **free** manual live control, structured workout engine, ANT+ `.fit` exporter, and live `--json` / MCP AI-coaching controller for **Bluetooth SIG FTMS v1.0 (`0x1826`)** and **Concept2 PM5 (`CE06xxxx` BLE GATT + `VID 0x17A4` USB HID CSAFE)** fitness ergometers.
+
+Replaces **$20–$44/mo** closed trainer and indoor rowing subscriptions with one native macOS Apple Silicon binary (or Linux `x86_64` static-stdlib build) — 100% open specs, zero proprietary SDKs, zero reverse-engineering risk, binary `.fit` export (CRC-16), and a live bidirectional AI-coaching loop. On Linux, the 10-machine simulator (`--sim`), `workout validate`, `export` (JSON/CSV/TCX/FIT), `license`, and `mcp` run offline; live BLE (CoreBluetooth) and USB HID (IOKit) require macOS.
 
 ## Try Free in 10 Seconds (Zero Hardware Needed)
 
 ```bash
-brew tap raydeoliveira/tap
 brew install raydeoliveira/tap/ergctl
 
 # Free Core: launch interactive TUI dashboard against the built-in 10-machine simulator
 ergctl tui --sim
 
-# Or probe & control your real FTMS trainer or Concept2 PM5 in Free Core:
-ergctl probe --json
-ergctl control --watts 200 --yes --json
+# Or run deterministic agent/MCP simulation offline (macOS & Linux):
+ergctl probe --sim --json
+ergctl control --watts 200 --yes --sim --json
 ```
 
 ## Measured Footprint
 
-Measured for 0.3.0 on Apple Silicon (`arm64-apple-macos14.0`, Swift 6.4.2):
+Measured for 0.3.1 on Apple Silicon (`arm64-apple-macos14.0`, Swift 6.4):
 
 | Metric | Measured Value |
 |---|---|
-| Stripped binary (`arm64`, `strip -x` + ad-hoc signature) | `2,224,816 bytes` (`2.12 MiB`); OSS edition `2,208,528 bytes` |
+| Stripped binary (`arm64`, `strip -x` + ad-hoc signature) | `2,226,688 bytes` (`2.12 MiB`); OSS edition `2,210,400 bytes`; Linux `x86_64` static-stdlib binary `61,210,360 bytes` (`23.4 MB` `.tar.gz`) |
 | Compressed release tarball (`.tar.gz`) | `~865 KB` (`0.82 MiB`, binary + LICENSE, README, SKILL, SECURITY, `server.json`; built out of tree with the `package_release.sh` staging) |
 | Claude Desktop bundle (`.mcpb`) | `868,916 bytes` (`~869 KB`; 0.2.0: `~757 KB`) |
 | External runtime dependencies | `0` (Swift stdlib, Foundation, CoreBluetooth, IOKit, Darwin) |
@@ -58,29 +59,34 @@ Implemented strictly from published **Bluetooth SIG FTMS v1.0** (`0x1826`) and *
 | FTMS Rowers, Treadmills & Steppers | WaterRower / FTMS Rowers (`0x2AD1`), FTMS Treadmills (`0x2ACD`), Cross Trainers (`0x2ACE`), Step Climbers (`0x2ACF`) | FTMS Data + `0x2AD9` Control Point BLE | Open-spec implemented · [Submit hardware report](https://github.com/raydeoliveira/ergctl/issues/new?template=hardware-report.md) |
 
 **Explicit Non-Goals & Honest Verification Disclosure:**
-- **macOS Apple Silicon (`arm64`, macOS 14+) release binaries.** Zero proprietary vendor SDKs, kernel extensions, or DriverKit bridges. Concept2 PM5 flywheel ergs expose `electronic_resistance: false` and `programmable_target_display: true`.
+- **macOS Apple Silicon (`arm64`, macOS 14+) and Linux (`x86_64`, Ubuntu 22.04+ / Debian 12+) release binaries.** Live BLE (CoreBluetooth) and USB HID (IOKit) require macOS; Linux binaries support `--sim`, `workout validate`, `export` (JSON/CSV/TCX/FIT), `license`, and `mcp`. Zero proprietary vendor SDKs, kernel extensions, or DriverKit bridges. Concept2 PM5 flywheel ergs expose `electronic_resistance: false` and `programmable_target_display: true`.
 - **Headless macOS Bluetooth TCC note**: Unbundled terminal scans require macOS Bluetooth permission (`Privacy & Security > Bluetooth`) or `NSBluetoothAlwaysUsageDescription`; denied TCC exits deterministically (`exit 4`, `PERMISSION_DENIED`) instead of aborting (`--transport usb` and `--sim` do not require Bluetooth TCC).
 - **Verification disclosure**: The FTMS & PM5 wire codecs, BLE GATT routing (`0021`/`0022`/`0031`–`003D`/`0080`), USB HID CSAFE framing, FIT encoding (checked by an independent decoder, `Tests/qa/fitcheck.py`), `lstat`-guarded `0600` snapshots, Polar licensing against a stub server, PTY `termios` raw-mode `tui` recovery, the MCP `2024-11-05` stdio transport, `129` XCTests and `218` e2e tests (each edition) ran on Apple Silicon macOS against the simulator, fake transports and byte fixtures. **Nothing has been verified on a physical machine**: no third-party BLE trainer and no Concept2 PM5 has been attached to the build host, and the 0.3.0 BLE paths (supported-range reads, control-point acknowledgement wait, connect timeout, scan on connect) have only run against fakes. Try your hardware with `probe`, `tui` (it sends nothing until you press `+`, `-`, Space, `p` or `r`) and `--dry-run` first.
 
 ## Install & Uninstall
 
-### Homebrew (Recommended)
+### Homebrew (macOS & Linux)
 ```bash
-brew tap raydeoliveira/tap
 brew install raydeoliveira/tap/ergctl
 ergctl --version
 ```
 
 ### Release Tarball & SHA-256 Verification
 ```bash
-tar -xzf ergctl-0.3.0-macos-arm64.tar.gz
+# macOS arm64:
+tar -xzf ergctl-0.3.1-macos-arm64.tar.gz
 shasum -a 256 -c SHA256SUMS.txt
-install -m 755 ergctl-0.3.0-macos-arm64/ergctl /usr/local/bin/ergctl
+install -m 755 ergctl-0.3.1-macos-arm64/ergctl /usr/local/bin/ergctl
+
+# Linux x86_64 (static Swift stdlib; requires glibc 2.35+ and libcurl4):
+tar -xzf ergctl-0.3.1-linux-x86_64.tar.gz
+sha256sum -c SHA256SUMS.txt
+install -m 755 ergctl-0.3.1-linux-x86_64/ergctl /usr/local/bin/ergctl
 ergctl --version
 ```
 
 ### Claude Desktop (One-Click `.mcpb`) & MCP Clients (Claude Code / Codex / Cursor)
-Download `ergctl-0.3.0-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) and open it in Claude Desktop, or configure Homebrew `ergctl` in any MCP client:
+Download `ergctl-0.3.1-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) and open it in Claude Desktop, register cleanly in Claude Code (`claude mcp add --transport stdio ergctl -- ergctl mcp`), or configure any MCP client:
 
 ```json
 {
@@ -162,8 +168,6 @@ Every load-changing control path does, in order: capability and range check (the
 
 ## License & Support
 
-- Commercial binary distribution is licensed under [LICENSE](COMMERCIAL_LICENSE.md) (Generous Free Core + `$29` one-time Perpetual Pro license via [Polar.sh](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT), up to 3 personal Macs, 14-day offline cache grace, zero telemetry).
+- Commercial binary distribution is licensed under [LICENSE](LICENSE) (Generous Free Core + `$29` one-time Perpetual Pro license via [Polar.sh](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT), up to 3 personal Macs, 14-day offline cache grace, zero telemetry).
 - Hardware compatibility reports: [Open a Hardware Report](https://github.com/raydeoliveira/ergctl/issues/new?template=hardware-report.md).
 - Security policy: [SECURITY.md](SECURITY.md) · Changelog: [CHANGELOG.md](CHANGELOG.md) · AI Agent Guide: [SKILL.md](SKILL.md) · MCP Manifest: [server.json](server.json).
-
-Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).

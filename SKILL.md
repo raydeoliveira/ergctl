@@ -1,6 +1,6 @@
 ---
 name: ergctl
-description: Control and coach Bluetooth SIG FTMS trainers (Wahoo KICKR, Tacx, Schwinn/Stages) and Concept2 PM5 RowErg/SkiErg/BikeErg over macOS CLI, free interactive TUI, ANT+ FIT export, bidirectional NDJSON AI-coaching stream, or stdio MCP 2024-11-05.
+description: Control and coach Bluetooth SIG FTMS trainers (Wahoo KICKR, Tacx, Schwinn/Stages) and Concept2 PM5 RowErg/SkiErg/BikeErg over macOS/Linux CLI, free interactive TUI, ANT+ FIT export, bidirectional NDJSON AI-coaching stream, or stdio MCP 2024-11-05.
 ---
 
 # Agent Guide for ergctl
@@ -37,6 +37,7 @@ Always inspect capabilities and dry-run before sending live hardware targets:
    - Closing stdin, a broken stdout or `SIGINT`/`SIGTERM`/`SIGHUP` ends the session with Stop (exit 0, 1 or 130); on link loss Stop is attempted and the exit code is 3.
 
 5. **MCP Server (`ergctl mcp`)**:
-   Implements JSON-RPC 2.0 `2024-11-05` on stdio:
+   Implements JSON-RPC 2.0 `2024-11-05` on stdio (`claude mcp add --transport stdio ergctl -- ergctl mcp`; works on macOS and Linux x86_64 via `--sim` / Docker):
    - **16 tools**: `erg_probe`, `erg_connect`, `erg_disconnect`, `erg_telemetry`, `erg_poll_events`, `erg_set_target_power`, `erg_set_resistance`, `erg_set_speed`, `erg_set_incline`, `erg_set_simulation`, `erg_start_workout`, `erg_pause`, `erg_resume`, `erg_stop`, `erg_coach_cue`, `erg_export_session`.
    - **4 resources**: `erg://device/capabilities`, `erg://telemetry/live`, `erg://workout/active`, `erg://session/summary`.
+   - Product page & release binaries: [raymonddeoliveira.com/software#ergctl](https://www.raymonddeoliveira.com/software#ergctl) · [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases).
