@@ -2,7 +2,7 @@
 
 [![raydeoliveira/ergctl MCP server](https://glama.ai/mcp/servers/raydeoliveira/ergctl/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/ergctl)
 
-> **Product Hub:** [raymonddeoliveira.com/software#ergctl](https://www.raymonddeoliveira.com/software#ergctl) · **Buy Ergctl Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) · **Releases & Checksums:** [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/ergctl) · **Official MCP Registry:** [io.github.raydeoliveira/ergctl](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fergctl/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/ergctl`
+> **Product Hub:** [raymonddeoliveira.com/software#ergctl](https://www.raymonddeoliveira.com/software#ergctl) · **Buy Ergctl Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT?utm_source=github&utm_medium=listing&utm_campaign=ergctl&utm_content=readme&utm_term=en) · **Releases & Checksums:** [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/ergctl) · **Official MCP Registry:** [io.github.raydeoliveira/ergctl](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fergctl/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/ergctl`
 
 Ergctl reads a Bluetooth FTMS trainer or Concept2 PM5 on an Apple Silicon Mac. Watch power and heart rate in the terminal, set a target by hand and export a `.fit` file for free.
 
@@ -44,9 +44,9 @@ Measured for 0.3.1 on Apple Silicon (`arm64-apple-macos14.0`, Swift 6.4):
 | `workout validate` — Schema & hardware capability check for `.json`, `.yaml`, `.erg`, `.mrc` | **Free Core** |
 | `export` — Export NDJSON logs to JSON, CSV, TCX, or binary ANT+ `.fit` (CRC-16) via CLI or MCP | **Free Core** |
 | Read-only `stream` (`--json`), `--dry-run` previews (including `stream --dry-run --bidirectional`), `restore`, dry-run MCP tools, and MCP `erg_stop` / `erg_pause` | **Free Core** |
-| Automated `workout run` engine (`.json`, `.yaml`, `.erg`, `.mrc` hands-free step control) | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) |
-| Bidirectional AI-coaching `stream --bidirectional` (live `stdin` target/cue commands; watchdog on by default at 30 s, `--watchdog-ms` / `ERGCTL_WATCHDOG_MS`) | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) |
-| Bike simulation (`control --grade` with `--wind-speed`/`--crr`/`--cw`), `--wheel-circ`, and live (`dry_run: false`) MCP target, resume, simulation, workout and coach-cue tools | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) |
+| Automated `workout run` engine (`.json`, `.yaml`, `.erg`, `.mrc` hands-free step control) | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT?utm_source=github&utm_medium=listing&utm_campaign=ergctl&utm_content=readme&utm_term=en) |
+| Bidirectional AI-coaching `stream --bidirectional` (live `stdin` target/cue commands; watchdog on by default at 30 s, `--watchdog-ms` / `ERGCTL_WATCHDOG_MS`) | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT?utm_source=github&utm_medium=listing&utm_campaign=ergctl&utm_content=readme&utm_term=en) |
+| Bike simulation (`control --grade` with `--wind-speed`/`--crr`/`--cw`), `--wheel-circ`, and live (`dry_run: false`) MCP target, resume, simulation, workout and coach-cue tools | [Pro ($29 one-time)](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT?utm_source=github&utm_medium=listing&utm_campaign=ergctl&utm_content=readme&utm_term=en) |
 
 ## Open-Spec Compatible Hardware Matrix
 
@@ -168,6 +168,6 @@ Every load-changing control path does, in order: capability and range check (the
 
 ## License & Support
 
-- Commercial binary distribution is licensed under `COMMERCIAL_LICENSE.md` in the public GitHub repository (Generous Free Core + `$29` one-time Perpetual Pro license via [Polar.sh](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT), up to 3 personal Macs, 14-day offline cache grace, zero telemetry), where `LICENSE` is the MIT license for documentation, manifests, and skill files.
+- Commercial binary distribution is licensed under `COMMERCIAL_LICENSE.md` in the public GitHub repository (Generous Free Core + `$29` one-time Perpetual Pro license via [Polar.sh](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT?utm_source=github&utm_medium=listing&utm_campaign=ergctl&utm_content=readme&utm_term=en), up to 3 personal Macs, 14-day offline cache grace, zero telemetry), where `LICENSE` is the MIT license for documentation, manifests, and skill files.
 - Hardware compatibility reports: [Open a Hardware Report](https://github.com/raydeoliveira/ergctl/issues/new?template=hardware-report.md).
 - Security policy: [SECURITY.md](SECURITY.md) · Changelog: [CHANGELOG.md](CHANGELOG.md) · AI Agent Guide: [SKILL.md](SKILL.md) · MCP Manifest: [server.json](server.json).
