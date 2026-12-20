@@ -4,11 +4,11 @@
 
 > **Product Hub:** [raymonddeoliveira.com/software#ergctl](https://www.raymonddeoliveira.com/software#ergctl) · **Buy Ergctl Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_yZX7OxANm5KpsXGmC233dm9mMCtARhSPMuFjw0XfvhT) · **Releases & Checksums:** [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/ergctl) · **Official MCP Registry:** [io.github.raydeoliveira/ergctl](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.raydeoliveira%2Fergctl/versions/latest) · **Free Core:** `brew install raydeoliveira/tap/ergctl`
 
-Zero-dependency macOS + Linux (`x86_64` container/sim/MCP) CLI, **free** interactive terminal dashboard (`tui`), **free** manual live control, structured workout engine, ANT+ `.fit` exporter, and live `--json` / MCP AI-coaching controller for **Bluetooth SIG FTMS v1.0 (`0x1826`)** and **Concept2 PM5 (`CE06xxxx` BLE GATT + `VID 0x17A4` USB HID CSAFE)** fitness ergometers.
+Ergctl reads a Bluetooth FTMS trainer or Concept2 PM5 on an Apple Silicon Mac. Watch power and heart rate in the terminal, set a target by hand and export a `.fit` file for free.
 
-Replaces **$20–$44/mo** closed trainer and indoor rowing subscriptions with one native macOS Apple Silicon binary (or Linux `x86_64` static-stdlib build) — 100% open specs, zero proprietary SDKs, zero reverse-engineering risk, binary `.fit` export (CRC-16), and a live bidirectional AI-coaching loop. On Linux, the 10-machine simulator (`--sim`), `workout validate`, `export` (JSON/CSV/TCX/FIT), `license`, and `mcp` run offline; live BLE (CoreBluetooth) and USB HID (IOKit) require macOS.
+A structured workout can change the target at each interval. Check your file with `workout validate` for free. Pro ($29 once) runs the steps for you. On Linux x86_64 you can use the simulator, validate workouts and export logs. Live control requires macOS.
 
-## Try Free in 10 Seconds (Zero Hardware Needed)
+## Try the simulator without a trainer
 
 ```bash
 brew install raydeoliveira/tap/ergctl
@@ -34,7 +34,7 @@ Measured for 0.3.1 on Apple Silicon (`arm64-apple-macos14.0`, Swift 6.4):
 | `--version` latency (60 interleaved runs, load average ~14) | `8.95 ms` median (p25–p75 `8.40–10.02 ms`, min `7.59 ms`; 0.2.0 in the same run: `8.76 ms`) |
 | Automated verification | `129` XCTests + `218` Python e2e tests, each run in both editions (commercial and `ERGCTL_EDITION=oss`) |
 
-## Generous Free Core vs. $29 Pro
+## Free features and the $29 Pro license
 
 | Capability | Included In |
 |---|---|
