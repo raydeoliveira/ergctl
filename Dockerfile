@@ -1,6 +1,6 @@
 FROM debian:bookworm-slim
-ARG ERGCTL_VERSION=0.3.1
-ARG ERGCTL_LINUX_SHA256=609c0269e3099c9475c1b1319f53ae9f3a31b73bab33e1f20d1c59d36e38cf66
+ARG ERGCTL_VERSION=0.3.2
+ARG ERGCTL_LINUX_SHA256=1cd20471b980b576063f1bdafd44469e5d7d1b345e5f5413d5b059c6e4f004f5
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl libcurl4 \
     && curl -fsSL "https://github.com/raydeoliveira/ergctl/releases/download/v${ERGCTL_VERSION}/ergctl-${ERGCTL_VERSION}-linux-x86_64.tar.gz" -o /tmp/ergctl.tar.gz \

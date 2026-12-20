@@ -74,19 +74,19 @@ ergctl --version
 ### Release Tarball & SHA-256 Verification
 ```bash
 # macOS arm64:
-tar -xzf ergctl-0.3.1-macos-arm64.tar.gz
+tar -xzf ergctl-0.3.2-macos-arm64.tar.gz
 shasum -a 256 -c SHA256SUMS.txt
-install -m 755 ergctl-0.3.1-macos-arm64/ergctl /usr/local/bin/ergctl
+install -m 755 ergctl-0.3.2-macos-arm64/ergctl /usr/local/bin/ergctl
 
 # Linux x86_64 (static Swift stdlib; requires glibc 2.35+ and libcurl4):
-tar -xzf ergctl-0.3.1-linux-x86_64.tar.gz
+tar -xzf ergctl-0.3.2-linux-x86_64.tar.gz
 sha256sum -c SHA256SUMS.txt
-install -m 755 ergctl-0.3.1-linux-x86_64/ergctl /usr/local/bin/ergctl
+install -m 755 ergctl-0.3.2-linux-x86_64/ergctl /usr/local/bin/ergctl
 ergctl --version
 ```
 
 ### Claude Desktop (One-Click `.mcpb`) & MCP Clients (Claude Code / Codex / Cursor)
-Download `ergctl-0.3.1-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) and open it in Claude Desktop, register cleanly in Claude Code (`claude mcp add --transport stdio ergctl -- ergctl mcp`), or configure any MCP client:
+Download `ergctl-0.3.2-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) and open it in Claude Desktop, register cleanly in Claude Code (`claude mcp add --transport stdio ergctl -- ergctl mcp`), or configure any MCP client:
 
 ```json
 {
