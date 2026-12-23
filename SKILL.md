@@ -16,7 +16,7 @@ Always inspect capabilities and dry-run before sending live hardware targets:
 
 2. **Free Interactive & Manual Control Tier vs. `$29` Pro Automation Tier**:
    - **Free Core**: `probe`, `tui` (interactive raw-mode dashboard, sends nothing until a control key is pressed), manual `control` (`--watts`, `--speed`, `--incline`, `--resistance`, `--pause`, `--resume`, `--stop`, `--reset`), `workout validate`, read-only `stream` and `stream --dry-run --bidirectional`, `export` (JSON/CSV/TCX/FIT, over CLI or `erg_export_session`), `restore`, `dry_run: true` MCP previews, and live `erg_stop` / `erg_pause`.
-   - **Pro ($29 perpetual, 3 Macs)**: automated `workout run`, `stream --bidirectional`, bike simulation (`--grade` with `--wind-speed`/`--crr`/`--cw`), wheel circumference and heart-rate targets, and live `dry_run: false` MCP target, resume, simulation, workout and coach-cue tools. `ergctl --describe` lists the gated parts of each command under `pro_features` (empty in the OSS edition).
+   - **Pro ($29 perpetual, 3 Macs)**: automated `workout run`, `stream --bidirectional`, bike simulation (`--grade` with `--wind-speed`/`--crr`/`--cw`), wheel circumference and heart-rate targets, and live `dry_run: false` MCP target, resume, simulation, workout and coach-cue tools. `ergctl --describe` lists the gated parts of each command under `pro_features`.
 
 3. **Safe dry-run before live mutation**:
    Pass `--dry-run --yes --json` on CLI or omit `dry_run: false` on MCP mutating tools (every mutating MCP tool except `erg_connect`/`erg_disconnect` defaults to `dry_run: true`).

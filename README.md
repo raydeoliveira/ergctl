@@ -27,12 +27,12 @@ Measured for 0.3.1 on Apple Silicon (`arm64-apple-macos14.0`, Swift 6.4):
 
 | Metric | Measured Value |
 |---|---|
-| Stripped binary (`arm64`, `strip -x` + ad-hoc signature) | `2,226,688 bytes` (`2.12 MiB`); OSS edition `2,210,400 bytes`; Linux `x86_64` static-stdlib binary `61,210,360 bytes` (`23.4 MB` `.tar.gz`) |
+| Stripped binary (`arm64`, `strip -x` + ad-hoc signature) | `2,226,688 bytes` (`2.12 MiB`); Linux `x86_64` static-stdlib binary `61,210,360 bytes` (`23.4 MB` `.tar.gz`) |
 | Compressed release tarball (`.tar.gz`) | `~865 KB` (`0.82 MiB`, binary + LICENSE, README, SKILL, SECURITY, `server.json`; built out of tree with the `package_release.sh` staging) |
 | Claude Desktop bundle (`.mcpb`) | `868,916 bytes` (`~869 KB`; 0.2.0: `~757 KB`) |
 | External runtime dependencies | `0` (Swift stdlib, Foundation, CoreBluetooth, IOKit, Darwin) |
 | `--version` latency (60 interleaved runs, load average ~14) | `8.95 ms` median (p25–p75 `8.40–10.02 ms`, min `7.59 ms`; 0.2.0 in the same run: `8.76 ms`) |
-| Automated verification | `129` XCTests + `218` Python e2e tests, each run in both editions (commercial and `ERGCTL_EDITION=oss`) |
+| Automated verification | `129` XCTests + `218` Python e2e tests |
 
 ## Free features and the $29 Pro license
 
@@ -107,17 +107,6 @@ Install the companion AI agent skill (`SKILL.md`):
 npx skills add raydeoliveira/ergctl
 ```
 
-### Build From Source (Swift 6, macOS 14+)
-```bash
-# Commercial build (Free Core + Polar.sh Pro activation):
-swift build -c release
-swift test
-
-# Open-Source Edition build (MIT seam, all features unlocked offline):
-ERGCTL_EDITION=oss swift build -c release
-ERGCTL_EDITION=oss swift test
-```
-
 ### Uninstall
 ```bash
 rm -f /usr/local/bin/ergctl
@@ -163,7 +152,7 @@ Every load-changing control path does, in order: capability and range check (the
 | `2` | Invalid CLI syntax (unknown or conflicting flags, extra arguments), out-of-range target, a target above a `--max-*` limit, or non-TTY `tui` |
 | `3` | No matching FTMS/PM5 hardware, a capability the machine does not support, or a link lost mid-session (Stop was attempted) |
 | `4` | macOS Bluetooth TCC / USB HID permission denied or symlink output path rejected |
-| `5` | Pro automation license required or invalid/expired (`ERGCTL_EDITION=oss` omits `5`) |
+| `5` | Pro automation license required or invalid/expired |
 | `130` | Interrupted by `SIGINT`/`SIGTERM`/`SIGHUP` after Stop was sent |
 
 ## License & Support
