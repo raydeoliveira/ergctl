@@ -2,6 +2,14 @@
 
 All notable changes to `ergctl` are documented in this file.
 
+## Ergctl Bridge 0.3.2 - 2026-12-23
+
+The first public build of the Mac app. It reads a Bluetooth FTMS machine and rebroadcasts its readings to a training app. It sends no control commands.
+
+## [0.3.2] - 2026-12-20
+
+- The command checks that your Polar key belongs to Ergctl before it asks for a device seat. The free commands still work without a key.
+
 ## [0.3.1] - 2026-12-13
 
 - Cross-OS Linux `x86_64` port (`--static-swift-stdlib`) supporting `--sim`, `tui --sim`, `workout validate`, `export` (JSON/CSV/TCX/FIT), `license`, and stdio `mcp` on Ubuntu 22.04+ and Debian 12+ (`libcurl4`) containers; macOS CoreBluetooth and IOKit USB HID remain isolated behind `#if os(macOS)`.
