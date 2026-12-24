@@ -8,6 +8,8 @@ Ergctl reads a Bluetooth FTMS trainer or Concept2 PM5 on an Apple Silicon Mac. W
 
 A structured workout can change the target at each interval. Check your file with `workout validate` for free. Pro ($29 once) runs the steps for you. On Linux x86_64 you can use the simulator, validate workouts and export logs. Live control requires macOS.
 
+Want to use your trainer's numbers in a second app? [Ergctl Bridge](#ergctl-bridge-mac-app) is a free Mac app that shares them over Bluetooth.
+
 ## Try the simulator without a trainer
 
 ```bash
@@ -33,6 +35,20 @@ Measured for 0.3.1 on Apple Silicon (`arm64-apple-macos14.0`, Swift 6.4):
 | External runtime dependencies | `0` (Swift stdlib, Foundation, CoreBluetooth, IOKit, Darwin) |
 | `--version` latency (60 interleaved runs, load average ~14) | `8.95 ms` median (p25–p75 `8.40–10.02 ms`, min `7.59 ms`; 0.2.0 in the same run: `8.76 ms`) |
 | Automated verification | `129` XCTests + `218` Python e2e tests |
+
+## Ergctl Bridge (Mac app)
+
+Ergctl Bridge reads a Bluetooth FTMS bike, treadmill or rower, including compatible PM5 monitors, and broadcasts the readings again from your Mac. Another FTMS receiver can then show speed, cadence, stroke count or power. The app is free. It never controls the machine, and heart rate stays private.
+
+[Download Ergctl Bridge 0.3.2](https://github.com/raydeoliveira/ergctl/releases/download/v0.3.2/ErgctlBridge-macOS-arm64.zip) (1.8 MB). It needs an Apple Silicon Mac with macOS 14 or later. The interface comes in English, Spanish, Brazilian Portuguese, French, Japanese, Simplified Chinese and Arabic. Press **Play demo** to see simulated readings with Bluetooth off. We've tested the app with that demo, not with a physical trainer or receiver. While it broadcasts, nearby Bluetooth devices can read the shared numbers without pairing.
+
+macOS blocks the first launch because the app is not notarized by Apple. Check the ZIP before you extract it. The result should be `d1662cce1fb6e088f2b4445b646d4b3572c149e7ef3c86df26db56d349d8e4a4`.
+
+```sh
+shasum -a 256 ErgctlBridge-macOS-arm64.zip
+```
+
+Open the app once, then choose **Open Anyway** under **System Settings → Privacy & Security**.
 
 ## Free features and the $29 Pro license
 
