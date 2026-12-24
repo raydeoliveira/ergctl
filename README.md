@@ -42,7 +42,9 @@ Ergctl Bridge reads a Bluetooth FTMS bike, treadmill or rower, including compati
 
 [Download Ergctl Bridge 0.3.2](https://github.com/raydeoliveira/ergctl/releases/download/v0.3.2/ErgctlBridge-macOS-arm64.zip) (1.8 MB). It needs an Apple Silicon Mac with macOS 14 or later. The interface comes in English, Spanish, Brazilian Portuguese, French, Japanese, Simplified Chinese and Arabic. Press **Play demo** to see simulated readings with Bluetooth off. We've tested the app with that demo, not with a physical trainer or receiver. While it broadcasts, nearby Bluetooth devices can read the shared numbers without pairing.
 
-macOS blocks the first launch because the app is not notarized by Apple. Check the ZIP before you extract it. The result should be `d1662cce1fb6e088f2b4445b646d4b3572c149e7ef3c86df26db56d349d8e4a4`.
+Homebrew users can run `brew install --cask raydeoliveira/tap/ergctl-bridge` instead.
+
+macOS blocks the first launch because the app is not notarized by Apple. If you downloaded the ZIP, check it before you extract it. The result should be `d1662cce1fb6e088f2b4445b646d4b3572c149e7ef3c86df26db56d349d8e4a4`.
 
 ```sh
 shasum -a 256 ErgctlBridge-macOS-arm64.zip
