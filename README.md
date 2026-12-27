@@ -143,11 +143,23 @@ ergctl tui --sim
 ### 2. Validate, Run Workouts & Export `.fit`
 ```bash
 # Free Core validation & export:
-ergctl workout validate examples/workout_sweet_spot.json --json
-ergctl export session.ndjson --format fit --out workout.fit --json
+demo=$(mktemp -d)
+pm5=sim-pm5-ble-v2-row-1
+cat > "$demo/row.json" <<'JSON'
+{"schema_version":1,"id":"pm5","name":"500m Target Pace Piece","machine_hint":"pm5_row_erg",
+ "steps":[{"id":"row-500m-piece","name":"500m Target Pace Piece","kind":"interval_work",
+           "duration":{"kind":"meters","value":500},"target":{"unit":"pace_per_500m","value":115}}]}
+JSON
+ergctl workout validate "$demo/row.json" --sim --device "$pm5" --json
+ergctl workout run "$demo/row.json" --sim --device "$pm5" --dry-run --json
 
+sleep 3 | ergctl stream --sim --device "$pm5" --bidirectional --dry-run --json > "$demo/stream.ndjson"
+ergctl export "$demo/stream.ndjson" --format fit --out "$demo/workout.fit" --json
+```
+
+```bash
 # Pro automated interval execution:
-ergctl workout run examples/workout_rower.yaml --sim --device sim-pm5-ble-v2-row-1 --out row.ndjson --yes --json
+ergctl workout run "$demo/row.json" --sim --device "$pm5" --out "$demo/row.ndjson" --yes --json
 ```
 
 ### 3. Live Bidirectional AI-Coaching Loop & Safety Rollback
