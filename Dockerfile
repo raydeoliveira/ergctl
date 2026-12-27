@@ -9,4 +9,4 @@ RUN apt-get update \
     && install -m 0755 "/tmp/ergctl-${ERGCTL_VERSION}-linux-x86_64/ergctl" /usr/local/bin/ergctl \
     && rm -rf /tmp/ergctl.tar.gz "/tmp/ergctl-${ERGCTL_VERSION}-linux-x86_64" /var/lib/apt/lists/*
 USER nobody
-ENTRYPOINT ["ergctl", "mcp"]
+ENTRYPOINT ["ergctl", "mcp", "--sim"]

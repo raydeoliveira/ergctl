@@ -104,7 +104,10 @@ ergctl --version
 ```
 
 ### Claude Desktop (One-Click `.mcpb`) & MCP Clients (Claude Code / Codex / Cursor)
-Download `ergctl-0.3.2-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) and open it in Claude Desktop, register cleanly in Claude Code (`claude mcp add --transport stdio ergctl -- ergctl mcp`), or configure any MCP client:
+
+**Linux and Docker.** On Linux, start the server with `ergctl mcp --sim`. For an MCP client, set `"args": ["mcp", "--sim"]`. Docker uses the simulator by default. Call `erg_probe` to list the ten simulated machines.
+
+**macOS.** For a real trainer, run `ergctl mcp` on your Mac. Download `ergctl-0.3.2-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/ergctl/releases) and open it in Claude Desktop, register it in Claude Code (`claude mcp add --transport stdio ergctl -- ergctl mcp`), or configure an MCP client as follows.
 
 ```json
 {
@@ -162,9 +165,12 @@ ergctl export "$demo/stream.ndjson" --format fit --out "$demo/workout.fit" --jso
 ergctl workout run "$demo/row.json" --sim --device "$pm5" --out "$demo/row.ndjson" --yes --json
 ```
 
-### 3. Live Bidirectional AI-Coaching Loop & Safety Rollback
+### 3. Simulated AI-Coaching Loop & Safety Rollback
+
+Homebrew installs the CLI. Save the [coaching script](examples/ai_coach_loop.py) in an `examples` folder before you run this command.
+
 ```bash
-# Pro live bidirectional AI coaching loop (the example sets a 3 s watchdog, ERGCTL_WATCHDOG_MS=3000):
+# Pro coaching loop on a simulated bike (3 s watchdog, ERGCTL_WATCHDOG_MS=3000)
 python3 examples/ai_coach_loop.py --bin "$(command -v ergctl)" --ticks 8 --watts 210
 
 # Stop hardware & roll back snapshots cleanly (Free Core):
